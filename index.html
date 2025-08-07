@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rachel touchdown — Countdown</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,'Helvetica Neue',Arial;}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0f172a;color:#e6eef8;margin:0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));padding:28px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6);max-width:320px;width:95%}
+    h1{margin:0 0 18px 0;font-size:26px;letter-spacing:0.6px;text-align:center}
+    .when{font-size:13px;color:#a7b3c8;margin-bottom:14px;text-align:center}
+    ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+    li{background:rgba(255,255,255,0.03);padding:14px 16px;border-radius:8px;text-align:center}
+    .num{font-size:20px;font-weight:700}
+    .label{font-size:12px;color:#c6d2e6;margin-top:6px}
+    footer{margin-top:14px;font-size:12px;color:#9fb0d1;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Rachel touchdown</h1>
+    <div class="when">Target: 4:14 PM Eastern (ET) — October 26, 2025</div>
+
+    <ul id="countdown">
+      <li><div class="num" id="weeks">--</div><div class="label">weeks</div></li>
+      <li><div class="num" id="days">--</div><div class="label">days</div></li>
+      <li><div class="num" id="hours">--</div><div class="label">hours</div></li>
+      <li><div class="num" id="minutes">--</div><div class="label">minutes</div></li>
+      <li><div class="num" id="seconds">--</div><div class="label">seconds</div></li>
+    </ul>
+
+    <footer id="note">Calculating...</footer>
+  </div>
+
+  <script>
+    const target = new Date('2025-10-26T16:14:00-04:00');
+
+    const $weeks = document.getElementById('weeks');
+    const $days = document.getElementById('days');
+    const $hours = document.getElementById('hours');
+    const $minutes = document.getElementById('minutes');
+    const $seconds = document.getElementById('seconds');
+    const $note = document.getElementById('note');
+
+    function update() {
+      const now = new Date();
+      let diffMs = target - now;
+      if (diffMs <= 0) {
+        $weeks.textContent = '0';
+        $days.textContent = '0';
+        $hours.textContent = '0';
+        $minutes.textContent = '0';
+        $seconds.textContent = '0';
+        $note.textContent = 'The target time (Oct 26, 2025 4:14 PM ET) has been reached.';
+        clearInterval(timer);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(diffMs / (1000 * 60));
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalWeeks = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 7));
+
+      $weeks.textContent = totalWeeks.toLocaleString();
+      $days.textContent = totalDays.toLocaleString();
+      $hours.textContent = totalHours.toLocaleString();
+      $minutes.textContent = totalMinutes.toLocaleString();
+      $seconds.textContent = totalSeconds.toLocaleString();
+
+      const tzNow = Intl.DateTimeFormat([], {timeZoneName: 'short'}).format(now);
+      $note.textContent = `Now: ${now.toLocaleString()} (${tzNow}). Live countdown to Oct 26, 2025 — 4:14 PM Eastern.`;
+    }
+
+    update();
+    const timer = setInterval(update, 1000);
+  </script>
+</body>
+</html>
